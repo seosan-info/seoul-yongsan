@@ -4395,6 +4395,8 @@ function nsFastMore(nodes){
    기본 정류장 프리페치가 끝난 뒤 화면 상단 거점 버튼(상위 4곳)의 도착정보를 1.5초 간격으로
    미리 받아 45초 캐시에 넣는다. 거점 버튼을 눌러도 '확인 중' 없이 곧바로 도착 시간이 뜬다. */
 function nsHubPrefetch(){
+  /* 서울 시내버스는 TAGO 도착정보가 없어 거점 프리페치 호출을 하지 않는다 */
+  if ((typeof NS_CITY !== 'undefined' && NS_CITY === '11') || window.__SEOUL_STATIC_BUS) return;
   if (NSF.hubPre) return;
   const all = (NSTOP.all && NSTOP.all.length) ? NSTOP.all : ((typeof nsStopsSync === 'function') ? nsStopsSync() : null);
   if (!all || !all.length) return;                       /* 정류장 목록이 아직 없으면 다음 호출에서 */
@@ -5116,6 +5118,13 @@ function rlLoad(no){
 }
 function rlStart(no){
   rlStop();
+  /* 서울 시내버스는 TAGO 실시간 위치·도착 자료가 없다 — 15초 폴링 없이 bus.go.kr 안내만 띄운다 */
+  if ((typeof NS_CITY !== 'undefined' && NS_CITY === '11') || window.__SEOUL_STATIC_BUS){
+    rlStatus('none', '서울 시내버스 실시간 도착·버스 위치는 '
+      + '<a class="nstop-link" href="https://bus.go.kr" target="_blank" rel="noopener">서울시 버스정보(bus.go.kr)</a>'
+      + '이나 카카오맵에서 확인하세요', '');
+    return;
+  }
   const key = String(no).replace(/[^0-9]/g, '');
   if (!key) return;
   RM.no = key;
@@ -5674,6 +5683,7 @@ function passQuery(url){
   } catch(e){}
 })();
 
+window.__SEOUL_STATIC_BUS = 1;
 /* ══ 서울 정적 정류장·노선 모드 (2026-12-13) ══════════════════════════
    서울시는 시내버스 실시간 도착 시각을 공개 API로 제공하지 않는다.
    T Data 공개자료의 정류장·노선을 그대로 보여 주고, 도착 시각은
