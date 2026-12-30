@@ -11,7 +11,7 @@
 - 축제·공연·전시: 용산문화재단, 국립중앙박물관, 리움미술관, 아모레퍼시픽미술관, 블루스퀘어 등 공식 일정
 - 내주변할인: 브랜드 공식 이벤트 + 카카오맵 매장
 - 버스: 서울시 버스정보시스템(T Data) 노선·정류장 공개자료 (서울시는 실시간 도착 API를 공개하지 않음)
-- 실시간핫딜: `https://seosan-info.github.io/hotdeal/deals.json`
+- 실시간핫딜: `https://today-local.com/hotdeal/deals.json`
 
 ## 로컬 확인
 ```
